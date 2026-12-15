@@ -20,6 +20,14 @@ app.get("/tasks", (req, res) => {
         { id: 2, title: "Build Task Manager" }
     ]);
 });
+// Application health check
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "Task Manager is running",
+        timestamp: new Date()
+    });
+});
 
 // Start server
 app.listen(PORT, () => {
