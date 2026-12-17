@@ -1,0 +1,29 @@
+
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+// Home API
+app.get("/", (req, res) => {
+    res.send("Welcome to Task Manager!");
+});
+
+// Get all tasks
+app.get("/tasks", (req, res) => {
+    res.json([
+        { id: 1, title: "Learn CI/CD" },
+        { id: 2, title: "Build Task Manager" }
+    ]);
+});
+
+// Health check API
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "Task Manager is running"
+    });
+});
+
+module.exports = app;
