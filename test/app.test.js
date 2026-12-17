@@ -34,7 +34,7 @@ test("GET / should return welcome message", async () => {
     const body = await response.text();
 
     //assert.equal(body, "Hello Rahul!");
-    assert.equal(body, "Welcome to Task Manager!");
+    assert.equal(body, "Welcome to Rahul's Task Manager!");
 });
 
 test("GET /tasks should return task list", async () => {
