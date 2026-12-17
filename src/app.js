@@ -25,5 +25,12 @@ app.get("/health", (req, res) => {
         message: "Task Manager is running"
     });
 });
+app.get("/about", (req, res) => {
+    res.json({
+        application: "Task Manager",
+        version: "1.0.0",
+        developer: "Rahul"
+    });
+});
 
 module.exports = app;

@@ -33,6 +33,7 @@ test("GET / should return welcome message", async () => {
 
     const body = await response.text();
 
+    //assert.equal(body, "Hello Rahul!");
     assert.equal(body, "Welcome to Task Manager!");
 });
 
@@ -45,6 +46,16 @@ test("GET /tasks should return task list", async () => {
 
     assert.equal(Array.isArray(tasks), true);
     assert.equal(tasks.length, 2);
+});
+test("GET /about should return application details", async () => {
+    const response = await fetch(`${baseURL}/about`);
+
+    assert.equal(response.status, 200);
+
+    const body = await response.json();
+
+    assert.equal(body.application, "Task Manager");
+    assert.equal(body.version, "1.0.0");
 });
 
 test("GET /health should return success", async () => {
