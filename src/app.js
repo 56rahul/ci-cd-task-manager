@@ -7,7 +7,7 @@ app.use(express.json());
 
 // Home API
 app.get("/", (req, res) => {
-    res.send("Welcome to Task Manager!");
+    res.send("Welcome to Rahul's Task Manager!");
 });
 
 // Get all tasks
